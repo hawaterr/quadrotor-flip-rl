@@ -1,4 +1,4 @@
-# animate_rollout.py; override with key=value on the command line
+# scripts/animate_rollout.py; override with key=value on the command line
 
 policy: scripted_flip     # zero, hover, random, scripted_<task>, or a model in models/
 seed: 0

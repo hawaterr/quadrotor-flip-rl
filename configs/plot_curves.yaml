@@ -1,4 +1,4 @@
-# plot_curves.py; override with key=value on the command line
+# scripts/plot_curves.py; override with key=value on the command line
 
 seeds: [0, 1, 2]              # reads results/<run>_seed<i>.csv
 curves:                       # legend label: run and column

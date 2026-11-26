@@ -5,9 +5,9 @@ import numpy as np
 import pytest
 from gymnasium.utils.env_checker import check_env
 
-from animate_rollout import scripted_flip_policy
 from configs import Config, load_config
 from envs.quad_env import QuadEnv
+from scripts.animate_rollout import scripted_flip_policy
 
 
 @pytest.mark.parametrize("task", ["hover", "flip"])

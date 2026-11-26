@@ -65,14 +65,14 @@ python -m ppo.train_ppo env.reward.smooth=0.3 name=test     # an experiment: any
 tensorboard --logdir runs
 
 # learning curves: total episode reward vs env steps, from the logs both trainers write
-python plot_curves.py
+python -m scripts.plot_curves
 
 # watch a model: policy is zero, hover, random, scripted_hover, scripted_flip, or any model in models/ (ppo_*, tdmpc2_*)
-python animate_rollout.py policy=ppo_flip
-python animate_rollout.py policy=tdmpc2_flip plan=false save=plots/flip.gif
+python -m scripts.animate_rollout policy=ppo_flip
+python -m scripts.animate_rollout policy=tdmpc2_flip plan=false save=plots/flip.gif
 ```
 
-There is also a `hover` task (hold a point, starting from a perturbed state). It trains in minutes, so it is a quick sanity check for the env and the algorithms: `python -m ppo.train_ppo task=hover steps=300000`, then `python animate_rollout.py policy=ppo_hover`.
+There is also a `hover` task (hold a point, starting from a perturbed state). It trains in minutes, so it is a quick sanity check for the env and the algorithms: `python -m ppo.train_ppo task=hover steps=300000`, then `python -m scripts.animate_rollout policy=ppo_hover`.
 
 ## Reproducing the results
 
@@ -83,15 +83,15 @@ There is also a `hover` task (hold a point, starting from a perturbed state). It
 ./reproduce.sh --skip-training   # figure and GIFs only, from the models in models/
 ```
 
-The evaluation logs of these runs are in `results/`, so `python plot_curves.py` works without retraining.
+The evaluation logs of these runs are in `results/`, so `python -m scripts.plot_curves` works without retraining.
 
 ## Checkpoints and fine-tuning
 
 Training saves the model every `save_every` env steps (`configs/ppo.yaml`: 100k, `configs/tdmpc2.yaml`: 5k), not only at the end or on Ctrl-C. It writes the usual model file, so you can check progress while training continues, with the usual commands:
 
 ```bash
-python animate_rollout.py policy=tdmpc2_flip plan=false     # latest checkpoint of a running TD-MPC2 flip run
-python plot_curves.py                                       # learning curves so far (results/ is written every eval_every steps)
+python -m scripts.animate_rollout policy=tdmpc2_flip plan=false     # latest checkpoint of a running TD-MPC2 flip run
+python -m scripts.plot_curves                                       # learning curves so far (results/ is written every eval_every steps)
 ```
 
 Fine-tuning an existing model is supported for PPO:
