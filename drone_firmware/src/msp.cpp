@@ -1,9 +1,13 @@
 #include "msp.h"
 
-// Request without payload: '$M<', size = 0, cmd, checksum (size ^ cmd = cmd).
-static void sendRequest(Stream &port, uint8_t cmd) {
-  const uint8_t frame[] = {'$', 'M', '<', 0, cmd, cmd};
-  port.write(frame, sizeof(frame));
+// '$M<', size, cmd, payload, checksum (XOR of size, cmd and payload).
+static void sendRequest(Stream &port, uint8_t cmd, const uint8_t *payload, uint8_t len) {
+  const uint8_t head[] = {'$', 'M', '<', len, cmd};
+  port.write(head, sizeof(head));
+  uint8_t checksum = len ^ cmd;
+  for (uint8_t i = 0; i < len; i++) checksum ^= payload[i];
+  port.write(payload, len);
+  port.write(checksum);
 }
 
 static bool readResponse(Stream &port, uint8_t cmd, uint8_t *payload, uint8_t len) {
@@ -19,8 +23,8 @@ static bool readResponse(Stream &port, uint8_t cmd, uint8_t *payload, uint8_t le
   return checksum == expected;
 }
 
-bool mspRequest(Stream &port, uint8_t cmd, void *out, uint8_t len) {
+bool mspRequest(Stream &port, uint8_t cmd, void *out, uint8_t outLen, const void *payload, uint8_t payloadLen) {
   while (port.available()) port.read();  // drop leftovers of an earlier failed reply
-  sendRequest(port, cmd);
-  return readResponse(port, cmd, static_cast<uint8_t *>(out), len);
+  sendRequest(port, cmd, static_cast<const uint8_t *>(payload), payloadLen);
+  return readResponse(port, cmd, static_cast<uint8_t *>(out), outLen);
 }

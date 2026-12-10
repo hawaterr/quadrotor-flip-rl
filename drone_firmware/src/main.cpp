@@ -27,7 +27,8 @@ void loop() {
 
   int16_t imu[9];  // acc xyz, gyro xyz, mag xyz
   int16_t att[3];  // roll, pitch (0.1 deg), yaw (deg)
-  if (mspRequest(fc, MSP_RAW_IMU, imu, sizeof(imu)) && mspRequest(fc, MSP_ATTITUDE, att, sizeof(att))) {
+  if (mspRequest(fc, MSP_RAW_IMU, imu, sizeof(imu), nullptr, 0) &&
+      mspRequest(fc, MSP_ATTITUDE, att, sizeof(att), nullptr, 0)) {
     Serial.printf("acc %6d %6d %6d | gyro %6d %6d %6d | roll %6.1f pitch %6.1f yaw %4d\n", imu[0], imu[1], imu[2],
                   imu[3], imu[4], imu[5], att[0] / 10.0, att[1] / 10.0, att[2]);
   } else {
