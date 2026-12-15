@@ -1,0 +1,28 @@
+# Betaflight setup for src/tbr_commands_test.cpp, PROPS OFF.
+# 1. CLI: save the output of "diff all".
+# 2. Receiver tab: MSP (disables your radio).
+# 3. Modes tab: ARM on AUX1, 1700-2100; remove ANGLE, HORIZON and PREARM.
+# 4. CLI: paste the commands below (change index 2 if you fly with it).
+# BEFORE PUTTING PROPS ON: restore the receiver, modes, profile and rateprofile, and flash the default firmware.
+
+# No I-term: it would wind up with props off
+profile 2
+set simplified_pids_mode = OFF
+set i_roll = 0
+set i_pitch = 0
+set i_yaw = 0
+
+# Linear, 860 deg/s = MAX_RATE in src/tbr_commands.h
+rateprofile 2
+set rates_type = ACTUAL
+set roll_rc_rate = 86
+set pitch_rc_rate = 86
+set yaw_rc_rate = 86
+set roll_srate = 86
+set pitch_srate = 86
+set yaw_srate = 86
+set roll_expo = 0
+set pitch_expo = 0
+set yaw_expo = 0
+
+save
